@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Builder — ResumeBuilder</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-icon">R</span>
+      Resume<span>Builder</span>
+    </a>
+    <button class="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="builder.html" class="active">Builder</a></li>
+      <li><a href="templates.html">Templates</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="builder-layout">
+  <div class="builder-form" id="builderForm">
+    <h2 style="font-size:1.2rem;margin-bottom:20px;display:flex;align-items:center;gap:8px">
+      <span style="font-size:1.4rem">&#9998;</span> Resume Details
+    </h2>
+
+    <div class="form-section">
+      <h3>Personal Info</h3>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="fullName" placeholder="John Doe">
+      </div>
+      <div class="form-group">
+        <label>Job Title</label>
+        <input type="text" id="jobTitle" placeholder="Software Engineer">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="email" placeholder="john@example.com">
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="text" id="phone" placeholder="(555) 123-4567">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Location</label>
+        <input type="text" id="location" placeholder="San Francisco, CA">
+      </div>
+      <div class="form-group">
+        <label>LinkedIn (optional)</label>
+        <input type="url" id="linkedin" placeholder="https://linkedin.com/in/yourprofile">
+      </div>
+      <div class="form-group">
+        <label>Website (optional)</label>
+        <input type="url" id="website" placeholder="https://yourwebsite.com">
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h3>Professional Summary</h3>
+      <div class="form-group">
+        <textarea id="summary" rows="4" placeholder="Brief overview of your experience, skills, and career goals..."></textarea>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h3>Experience</h3>
+      <div id="experienceList"></div>
+      <button type="button" class="add-btn" onclick="addExperience()">+ Add Experience</button>
+    </div>
+
+    <div class="form-section">
+      <h3>Education</h3>
+      <div id="educationList"></div>
+      <button type="button" class="add-btn" onclick="addEducation()">+ Add Education</button>
+    </div>
+
+    <div class="form-section">
+      <h3>Skills</h3>
+      <div class="form-group">
+        <label>Skills (comma-separated)</label>
+        <input type="text" id="skills" placeholder="JavaScript, Python, Project Management, ...">
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h3>Template</h3>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;padding:8px 14px;border:1.5px solid var(--gray-200);border-radius:var(--radius-sm);transition:var(--transition)">
+          <input type="radio" name="template" value="modern" checked>
+          Modern
+        </label>
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;padding:8px 14px;border:1.5px solid var(--gray-200);border-radius:var(--radius-sm);transition:var(--transition)">
+          <input type="radio" name="template" value="classic">
+          Classic
+        </label>
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;padding:8px 14px;border:1.5px solid var(--gray-200);border-radius:var(--radius-sm);transition:var(--transition)">
+          <input type="radio" name="template" value="minimal">
+          Minimal
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="builder-preview">
+      <div class="preview-toolbar">
+        <span>Resume Preview</span>
+        <div class="preview-actions">
+          <button class="btn btn-sm btn-secondary" onclick="downloadPDF()">Download PDF</button>
+        </div>
+      </div>
+      <div class="preview-canvas" id="resumeOutput">
+        <div class="resume-output"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>ResumeBuilder</h3>
+        <p>Create professional resumes in minutes. Free, private, and easy to use.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="builder.html">Builder</a></li>
+          <li><a href="templates.html">Templates</a></li>
+          <li><a href="blog.html">Blog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <ul class="footer-links">
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Service</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <ul class="footer-links">
+          <li><a href="#">Twitter</a></li>
+          <li><a href="#">LinkedIn</a></li>
+          <li><a href="contact.html">Email Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 ResumeBuilder. All rights reserved.</span>
+      <span>Made with HTML, CSS &amp; JavaScript</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/builder.js"></script>
+</body>
+</html>
